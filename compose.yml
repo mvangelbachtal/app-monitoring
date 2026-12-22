@@ -1,6 +1,7 @@
 services:
   grafana:
     image: grafana/grafana:13.2.3
+    restart: unless-stopped
     environment:
       UMAMI_DB_PASSWORD: ${UMAMI_POSTGRES_PASSWORD:?Set this in the local secrets.env file}
       GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
@@ -26,6 +27,7 @@ services:
 
   prometheus:
     image: prom/prometheus:v3.15.0
+    restart: unless-stopped
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
@@ -33,11 +35,13 @@ services:
 
   loki:
     image: grafana/loki:3.7.8
+    restart: unless-stopped
     command: -config.file=/etc/loki/local-config.yaml
     networks: [monitoring]
 
   node-exporter:
     image: prom/node-exporter:v1.12.1
+    restart: unless-stopped
     volumes:
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
@@ -48,6 +52,7 @@ services:
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.55.1
+    restart: unless-stopped
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
@@ -61,6 +66,7 @@ services:
 
   promtail:
     image: grafana/promtail:3.6.11
+    restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./promtail/promtail.yml:/etc/promtail/config.yml:ro
@@ -74,6 +80,7 @@ services:
 
   nextcloud-exporter:
     image: ghcr.io/xperimental/nextcloud-exporter:0.9.1
+    restart: unless-stopped
     environment:
       NEXTCLOUD_SERVER: "http://nextcloud-aio-apache:80"
       NEXTCLOUD_AUTH_TOKEN: ${MONITORING_NEXTCLOUD_AUTH_TOKEN:?Set this in the local secrets.env file}
