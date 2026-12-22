@@ -79,7 +79,7 @@ services:
     networks: [monitoring]
 
   nextcloud-exporter:
-    image: ghcr.io/xperimental/nextcloud-exporter:0.9.1
+    image: ghcr.io/xperimental/nextcloud-exporter:0.9.2
     restart: unless-stopped
     environment:
       NEXTCLOUD_SERVER: "http://nextcloud-aio-apache:80"
