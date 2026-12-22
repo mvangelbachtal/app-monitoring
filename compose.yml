@@ -40,7 +40,7 @@ services:
     networks: [monitoring]
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     restart: unless-stopped
     volumes:
       - /proc:/host/proc:ro
